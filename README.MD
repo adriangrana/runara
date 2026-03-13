@@ -86,6 +86,12 @@ runara dashboard start
 
 ## 📖 Commands
 
+### General
+```bash
+runara --version, -v      # Show version
+runara --help, -h         # Show help
+```
+
 ### Daemon Management
 ```bash
 runara daemon start    # Start the daemon
@@ -461,7 +467,7 @@ ISC License - see [LICENSE](LICENSE) file for details.
 
 ## 🏷️ Version
 
-**v0.1.0** - Initial version with basic functionality
+**v0.1.1** - Latest version with CLI improvements
 
 ---
 
@@ -544,10 +550,10 @@ ISC License - see [LICENSE](LICENSE) file for details.
 
 ## 🏷️ Version
 
-**v0.1.0** - Initial version with basic functionality
+**v0.1.1** - Latest version with CLI improvements
 
 ---
 
 > **Runara** - Keeping your Node.js processes running simple and reliable.
 
-For more information, issues or contributions, visit: [GitHub Repository](https://github.com/your-username/runara)
+For more information, issues or contributions, visit: [GitHub Repository](https://github.com/adriangrana/runara)
