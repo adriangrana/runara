@@ -221,6 +221,9 @@ async function restartDaemon() {
 
 function printUsage() {
     console.log(`Usage:
+    runara --version, -v                Show version
+    runara --help, -h                   Show this help
+
     runara daemon <start|stop|restart|status>
     runara dashboard [start|stop|status]
 
@@ -1010,6 +1013,19 @@ async function handleDashboardCommand() {
 
 async function main() {
     const cmd = process.argv[2];
+
+    // Handle version flags
+    if (cmd === '--version' || cmd === '-v') {
+        const packageJson = require('../package.json');
+        console.log(packageJson.version);
+        process.exit(0);
+    }
+
+    // Handle help flags
+    if (cmd === '--help' || cmd === '-h') {
+        printUsage();
+        process.exit(0);
+    }
 
     if (!cmd) {
         printUsage();
