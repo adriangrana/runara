@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-03-13
+
+### ✨ Added
+- **Version flags**: `runara --version` and `runara -v` now display current version
+- **Help flags**: `runara --help` and `runara -h` show comprehensive usage information
+- **Enhanced CLI UX**: Standard command-line interface conventions for better user experience
+
+### 📚 Improved
+- **Updated help text**: Better organized usage instructions including new flags
+- **CLI consistency**: Follows standard Unix/Linux CLI conventions
+
 ## [0.1.0] - 2026-03-13
 
 ### 🎉 Initial Release
