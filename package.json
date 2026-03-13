@@ -1,0 +1,20 @@
+{
+  "name": "runara",
+  "version": "0.1.0",
+  "description": "Modern Node process manager",
+  "bin": {
+    "runara": "cli/cli.js"
+  },
+  "main": "index.js",
+  "scripts": {
+    "test": "node -e \"console.log('No tests yet')\""
+  },
+  "keywords": [
+    "process-manager",
+    "daemon",
+    "node",
+    "runara"
+  ],
+  "author": "Adrian Torres Graña (adriangrana@gmail.com)",
+  "license": "ISC"
+}

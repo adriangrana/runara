@@ -1,0 +1,90 @@
+/* Logo Component */
+.logo-component {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.logo-component:hover {
+  transform: translateY(-2px);
+}
+
+.logo-icon {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.logo-icon svg {
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+  transition: all 0.3s ease;
+}
+
+.logo-component:hover .logo-icon svg {
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+  transform: rotate(5deg) scale(1.05);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-main {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.logo-subtitle {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* Compact version for small screens */
+.logo-component.compact .logo-text {
+  display: none;
+}
+
+.logo-component.compact .logo-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Animation keyframes */
+@keyframes rocket-launch {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.logo-component:active .logo-icon svg {
+  animation: rocket-launch 0.6s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .logo-component {
+    justify-content: center;
+  }
+  
+  .logo-main {
+    font-size: 1.3rem;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.6rem;
+  }
+}
