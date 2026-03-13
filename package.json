@@ -1,20 +1,61 @@
 {
   "name": "runara",
   "version": "0.1.0",
-  "description": "Modern Node process manager",
+  "description": "Modern and lightweight Node.js process manager with web dashboard, automatic restarts, and cross-platform support",
   "bin": {
     "runara": "cli/cli.js"
   },
-  "main": "index.js",
+  "main": "cli/cli.js",
+  "engines": {
+    "node": ">=14.0.0"
+  },
   "scripts": {
-    "test": "node -e \"console.log('No tests yet')\""
+    "test": "node -e \"console.log('No tests yet')\"",
+    "postinstall": "node -e \"console.log('\\n🚀 Runara installed successfully!\\n\\nQuick start:\\n  runara daemon start\\n  runara run \\\"node app.js\\\" --name my-app\\n  runara dashboard start\\n\\nDocs: https://github.com/adriangrana/runara\\n')\""
   },
   "keywords": [
     "process-manager",
     "daemon",
     "node",
-    "runara"
+    "runara",
+    "process-monitoring",
+    "pm2",
+    "forever",
+    "supervisor",
+    "process",
+    "manager",
+    "web-dashboard",
+    "react",
+    "cli",
+    "cross-platform",
+    "auto-restart",
+    "logging",
+    "monitoring",
+    "tcp",
+    "ipc"
   ],
-  "author": "Adrian Torres Graña (adriangrana@gmail.com)",
-  "license": "ISC"
+  "author": {
+    "name": "Adrian Torres Graña", 
+    "email": "adriangrana@gmail.com",
+    "url": "https://github.com/adriangrana"
+  },
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adriangrana/runara.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adriangrana/runara/issues"
+  },
+  "homepage": "https://github.com/adriangrana/runara#readme",
+  "files": [
+    "cli/",
+    "core/",
+    "daemon/",
+    "dashboard/dist/",
+    "dashboard/server.js",
+    "README.MD",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
 }
