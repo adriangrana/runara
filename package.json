@@ -1,6 +1,6 @@
 {
   "name": "runara",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Modern and lightweight Node.js process manager with web dashboard, automatic restarts, and cross-platform support",
   "bin": {
     "runara": "cli/cli.js"
@@ -19,9 +19,6 @@
     "node",
     "runara",
     "process-monitoring",
-    "pm2",
-    "forever",
-    "supervisor",
     "process",
     "manager",
     "web-dashboard",
@@ -35,14 +32,14 @@
     "ipc"
   ],
   "author": {
-    "name": "Adrian Torres Graña", 
+    "name": "Adrian Torres Graña",
     "email": "adriangrana@gmail.com",
     "url": "https://github.com/adriangrana"
   },
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adriangrana/runara.git"
+    "url": "git+https://github.com/adriangrana/runara.git"
   },
   "bugs": {
     "url": "https://github.com/adriangrana/runara/issues"

@@ -98,6 +98,9 @@ runara daemon start    # Start the daemon
 runara daemon stop     # Stop the daemon
 runara daemon restart  # Restart the daemon
 runara daemon status   # Check daemon status
+runara daemon autostart status   # Check daemon OS autostart
+runara daemon autostart enable   # Enable daemon auto-start on login
+runara daemon autostart disable  # Disable daemon auto-start on login
 ```
 
 ### Dashboard Management
@@ -467,7 +470,7 @@ ISC License - see [LICENSE](LICENSE) file for details.
 
 ## 🏷️ Version
 
-**v0.1.1** - Latest version with CLI improvements
+**v0.1.2** - Latest version with daemon cross-platform autostart
 
 ---
 
@@ -550,7 +553,7 @@ ISC License - see [LICENSE](LICENSE) file for details.
 
 ## 🏷️ Version
 
-**v0.1.1** - Latest version with CLI improvements
+**v0.1.2** - Latest version with daemon cross-platform autostart
 
 ---
 

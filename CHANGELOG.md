@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-03-17
+
+### ✨ Added
+- **Daemon system autostart (cross-platform)**: New native OS integration to start the Runara daemon automatically on user login/startup.
+- **Autostart CLI commands**:
+    - `runara daemon autostart status`
+    - `runara daemon autostart enable`
+    - `runara daemon autostart disable`
+- **Platform-specific autostart targets**:
+    - Windows: Startup folder script (`runara-daemon-autostart.cmd`)
+    - macOS: LaunchAgents plist (`com.runara.daemon.plist`)
+    - Linux: XDG autostart desktop entry (`runara-daemon.desktop`)
+
+### 📚 Improved
+- **Automatic daemon bootstrap setup**: `runara daemon start` now configures OS-level autostart when missing.
+- **Silent startup mode for login hooks**: Added internal daemon start flags for clean boot/login launches without noisy console output.
+- **Documentation**: Updated daemon command section in README with new autostart management commands.
+
 ## [0.1.1] - 2026-03-13
 
 ### ✨ Added

@@ -4,6 +4,7 @@ const os = require("os");
 const path = require("path");
 const net = require("net");
 const { spawn } = require("child_process");
+const daemonAutostart = require("../core/autostart");
 const {
     C,
     colorStatus,
@@ -109,20 +110,23 @@ async function waitForDaemonReady(totalMs = 5000) {
     return false;
 }
 
-async function startDaemon() {
+async function startDaemon(options = {}) {
+    const { silent = false } = options;
     const pid = readPid();
 
     if (pid && isPidAlive(pid)) {
         const ready = await pingDaemon();
         if (ready) {
-            printDaemonBanner({
-                pid,
-                host: HOST,
-                port: PORT,
-                version: "0.1.0"
-            });
+            if (!silent) {
+                printDaemonBanner({
+                    pid,
+                    host: HOST,
+                    port: PORT,
+                    version: "0.1.0"
+                });
 
-            console.log(C.green(`[OK] Runara daemon already running (PID: ${pid})`));
+                console.log(C.green(`[OK] Runara daemon already running (PID: ${pid})`));
+            }
             return;
         }
         removeStalePidFile();
@@ -147,18 +151,22 @@ async function startDaemon() {
     if (ready) {
         const newPid = readPid();
 
-        printDaemonBanner({
-            pid: newPid,
-            host: HOST,
-            port: PORT,
-            version: "0.1.0"
-        });
+        if (!silent) {
+            printDaemonBanner({
+                pid: newPid,
+                host: HOST,
+                port: PORT,
+                version: "0.1.0"
+            });
 
-        console.log(C.green(`[OK] Runara daemon started${newPid ? ` (PID: ${newPid})` : ""}`));
+            console.log(C.green(`[OK] Runara daemon started${newPid ? ` (PID: ${newPid})` : ""}`));
+        }
         return;
     }
 
-    console.log("[ERR] Failed to start Runara daemon");
+    if (!silent) {
+        console.log("[ERR] Failed to start Runara daemon");
+    }
     process.exit(1);
 }
 
@@ -219,12 +227,76 @@ async function restartDaemon() {
     await startDaemon();
 }
 
+function printAutostartStatus(status) {
+    if (!status || status.supported === false) {
+        console.log(`[!!] Daemon system autostart is not supported on platform '${process.platform}'`);
+        return;
+    }
+
+    if (status.enabled) {
+        console.log(`[OK] Daemon system autostart is enabled (${status.label})`);
+        console.log(`     ${status.filePath}`);
+    } else {
+        console.log(`[!!] Daemon system autostart is disabled (${status.label})`);
+        console.log(`     ${status.filePath}`);
+    }
+}
+
+function ensureDaemonAutostartConfigured(options = {}) {
+    const { silent = false } = options;
+
+    try {
+        const status = daemonAutostart.getStatus();
+        if (!status.supported || status.enabled) {
+            return;
+        }
+
+        const enabled = daemonAutostart.enable();
+        if (!silent) {
+            console.log(`[OK] Daemon system autostart enabled (${enabled.label})`);
+            console.log(`     ${enabled.filePath}`);
+        }
+    } catch (err) {
+        if (!silent) {
+            console.log(`[!!] Could not configure daemon autostart: ${err.message || String(err)}`);
+        }
+    }
+}
+
+async function handleDaemonAutostartCommand() {
+    const action = process.argv[4] || "status";
+
+    if (action === "status") {
+        const status = daemonAutostart.getStatus();
+        printAutostartStatus(status);
+        return;
+    }
+
+    if (action === "enable") {
+        const status = daemonAutostart.enable();
+        console.log(`[OK] Daemon system autostart enabled (${status.label})`);
+        console.log(`     ${status.filePath}`);
+        return;
+    }
+
+    if (action === "disable") {
+        const status = daemonAutostart.disable();
+        console.log(`[OK] Daemon system autostart disabled (${status.label})`);
+        console.log(`     ${status.filePath}`);
+        return;
+    }
+
+    console.log("[ERR] Unknown daemon autostart action. Use: enable, disable, status");
+    process.exit(1);
+}
+
 function printUsage() {
     console.log(`Usage:
     runara --version, -v                Show version
     runara --help, -h                   Show this help
 
     runara daemon <start|stop|restart|status>
+    runara daemon autostart [enable|disable|status]
     runara dashboard [start|stop|status]
 
     runara run <command> [--name my-app] [--cwd path]
@@ -792,14 +864,27 @@ async function sendMessageEnsuringDaemon(payload) {
 
 async function handleDaemonCommand() {
     const action = process.argv[3];
+    const flags = process.argv.slice(4);
 
     if (!action) {
         printUsage();
         process.exit(1);
     }
 
+    if (action === "autostart") {
+        await handleDaemonAutostartCommand();
+        process.exit(0);
+    }
+
     if (action === "start") {
-        await startDaemon();
+        const silentAutostart = flags.includes("--silent-autostart");
+        const skipAutostartSetup = flags.includes("--no-autostart-setup");
+
+        if (!skipAutostartSetup) {
+            ensureDaemonAutostartConfigured({ silent: silentAutostart });
+        }
+
+        await startDaemon({ silent: silentAutostart });
         process.exit(0);
     }
 
