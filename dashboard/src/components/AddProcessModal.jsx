@@ -32,7 +32,7 @@ function AddProcessModal({ onClose, onAddProcess }) {
     setAdding(true);
     try {
       await onAddProcess(formData);
-      showNotification('Process added successfully! 🚀', 'success');
+      showNotification('Process added successfully.', 'success');
       // Close modal after short delay to show success message
       setTimeout(() => onClose(), 1000);
     } catch (err) {
@@ -54,8 +54,8 @@ function AddProcessModal({ onClose, onAddProcess }) {
     <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal-content">
         <div className="modal-header">
-          <h2>🚀 Add New Process</h2>
-          <button className="close-btn" onClick={onClose}>×</button>
+          <h2>Add New Process</h2>
+          <button className="close-btn" onClick={onClose} aria-label="Close">×</button>
         </div>
 
         {notification && (

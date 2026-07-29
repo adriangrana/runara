@@ -10,6 +10,7 @@ const DASHBOARD_PID_FILE = path.join(RUNARA_HOME, "dashboard.pid");
 const DASHBOARD_PORT = 43522;
 const DAEMON_PORT = 43521;
 const HOST = "127.0.0.1";
+const DAEMON_REQUEST_TIMEOUT_MS = 30000;
 
 let server = null;
 
@@ -36,10 +37,14 @@ function removeDashboardPidFile() {
     } catch { }
 }
 
-function sendMessageToDaemon(message, timeoutMs = 5000) {
+function sendMessageToDaemon(message, timeoutMs = DAEMON_REQUEST_TIMEOUT_MS, connection = {}) {
     return new Promise((resolve, reject) => {
-        const socket = net.createConnection({ host: HOST, port: DAEMON_PORT });
+        const socket = net.createConnection({
+            host: connection.host || HOST,
+            port: connection.port || DAEMON_PORT
+        });
         let settled = false;
+        let buffer = "";
 
         const finish = (error, result) => {
             if (settled) return;
@@ -55,9 +60,13 @@ function sendMessageToDaemon(message, timeoutMs = 5000) {
             socket.write(JSON.stringify(message) + "\n");
         });
 
-        socket.on("data", data => {
+        socket.on("data", chunk => {
+            buffer += chunk.toString("utf8");
+        });
+
+        socket.on("end", () => {
             try {
-                const response = JSON.parse(data.toString());
+                const response = JSON.parse(buffer || "{}");
                 finish(null, response);
             } catch (err) {
                 finish(new Error("Invalid JSON response from daemon"));
@@ -71,8 +80,8 @@ function sendMessageToDaemon(message, timeoutMs = 5000) {
 
 async function isDaemonAlive() {
     try {
-        const result = await sendMessageToDaemon({ type: "list" }, 3000);
-        return result && !result.error;
+        const result = await sendMessageToDaemon({ type: "ping" }, 3000);
+        return result && result.ok === true;
     } catch (err) {
         return false;
     }
@@ -446,6 +455,7 @@ module.exports = {
     startServer,
     stopServer,
     isDaemonAlive,
+    sendMessageToDaemon,
     DASHBOARD_PORT,
     HOST
 };

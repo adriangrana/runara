@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-07-29
+
+### 🐛 Fixed
+- **Dashboard process listing**: Increased the daemon request timeout so process metrics can finish on Windows systems with several managed processes.
+- **Reliable TCP responses**: Dashboard requests now buffer the complete daemon response before parsing JSON.
+- **Accurate daemon status**: Health checks now use the lightweight daemon ping instead of triggering a full process scan.
+- **Refresh scheduling**: Prevented overlapping and continuously chained dashboard refreshes.
+
+### 🎨 Improved
+- **Dashboard redesign**: Added a compact operations-focused layout with clearer navigation, process summaries, status hierarchy, and icon-based actions.
+- **Responsive process list**: Improved medium-screen table behavior and added card-style process rows on mobile without horizontal scrolling.
+- **Consistent configuration UI**: Updated the configuration panel and add-process modal to match the new visual system.
+- **Accessibility**: Added action labels, visible keyboard focus, reduced-motion support, and clearer interactive states.
+
+### 🧪 Testing
+- Added regression coverage for fragmented TCP responses and daemon request timeouts.
+
 ## [0.1.2] - 2026-03-17
 
 ### ✨ Added

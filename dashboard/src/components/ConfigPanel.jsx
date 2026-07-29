@@ -51,7 +51,7 @@ function ConfigPanel({ processes, onUpdateProcess, onRefresh }) {
       });
 
       if (response.ok) {
-        showNotification('Configuration saved successfully! ✅', 'success');
+        showNotification('Configuration saved successfully.', 'success');
         onRefresh();
       } else {
         const errorData = await response.json();
@@ -75,7 +75,8 @@ function ConfigPanel({ processes, onUpdateProcess, onRefresh }) {
   return (
     <div className="config-panel">
       <div className="config-header">
-        <h2>⚙️ Process Configuration</h2>
+        <span className="eyebrow">Settings</span>
+        <h2>Process Configuration</h2>
         <p className="config-description">
           Modify process settings and behavior
         </p>
@@ -229,7 +230,7 @@ function ConfigPanel({ processes, onUpdateProcess, onRefresh }) {
                   onClick={handleSaveConfig}
                   disabled={saving}
                 >
-                  {saving ? 'Saving...' : '💾 Save Configuration'}
+                  {saving ? 'Saving...' : 'Save Configuration'}
                 </button>
                 <button
                   className="btn btn-secondary"
@@ -241,7 +242,12 @@ function ConfigPanel({ processes, onUpdateProcess, onRefresh }) {
             </>
           ) : (
             <div className="config-placeholder">
-              <div className="placeholder-icon">⚙️</div>
+              <div className="placeholder-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="3.5" />
+                  <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6h.02A1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15.03 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06L19.8 7l-.06.06A1.7 1.7 0 0 0 19.4 9v.02A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z" />
+                </svg>
+              </div>
               <h3>Select a Process</h3>
               <p>Choose a process from the list to configure its settings</p>
             </div>

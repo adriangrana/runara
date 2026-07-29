@@ -470,7 +470,7 @@ ISC License - see [LICENSE](LICENSE) file for details.
 
 ## 🏷️ Version
 
-**v0.1.2** - Latest version with daemon cross-platform autostart
+**v0.1.3** - Latest version with a reliable, redesigned responsive dashboard
 
 ---
 
@@ -553,7 +553,7 @@ ISC License - see [LICENSE](LICENSE) file for details.
 
 ## 🏷️ Version
 
-**v0.1.2** - Latest version with daemon cross-platform autostart
+**v0.1.3** - Latest version with a reliable, redesigned responsive dashboard
 
 ---
 

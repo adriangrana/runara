@@ -2,8 +2,8 @@
 .logo-component {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px;
+  gap: 10px;
+  padding: 3px 2px;
   cursor: pointer;
   transition: all 0.3s ease;
   user-select: none;
@@ -36,18 +36,18 @@
 }
 
 .logo-main {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-  letter-spacing: -0.5px;
+  font-size: 1.18rem;
+  font-weight: 740;
+  color: #f5faf8;
+  text-shadow: none;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
 .logo-subtitle {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.7);
-  font-weight: 500;
+  font-size: 0.57rem;
+  color: #71807d;
+  font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 1px;
   line-height: 1;

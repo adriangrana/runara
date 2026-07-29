@@ -2,16 +2,17 @@
 .daemon-status-compact {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .status-dot {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
   transition: all 0.3s ease;
@@ -19,8 +20,8 @@
 }
 
 .status-dot.running {
-  background-color: #10b981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  background-color: #c9f269;
+  box-shadow: 0 0 8px rgba(201, 242, 105, 0.45);
 }
 
 .status-dot.running::after {
@@ -28,9 +29,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 6px;
-  height: 6px;
-  background: #10b981;
+  width: 5px;
+  height: 5px;
+  background: #c9f269;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   animation: pulse 2s infinite;
@@ -58,14 +59,15 @@
 }
 
 .status-label {
-  font-size: 0.75rem;
-  opacity: 0.8;
-  font-weight: 500;
+  color: #71807d;
+  font-size: 0.61rem;
+  font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .status-text {
-  font-size: 0.9rem;
-  font-weight: 600;
+  color: #eaf0ee;
+  font-size: 0.76rem;
+  font-weight: 620;
 }
